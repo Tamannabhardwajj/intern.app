@@ -39,7 +39,7 @@ export function createServer(db) {
   on('POST', '/api/register', null, ({ body }) => {
     if (!['STUDENT', 'EMPLOYER'].includes(body.role)) throw new Fail(400, 'Role must be STUDENT or EMPLOYER');
     const email = text(body.email, 5, 200).toLowerCase();
-    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) throw new Fail(400, 'Invalid email');
+    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Fail(400, 'Invalid email');
     const password = text(body.password, 12, 200);
     if (db.prepare('SELECT 1 FROM users WHERE email=?').get(email)) throw new Fail(409, 'Email already registered');
     db.prepare('INSERT INTO users(email,name,password,role) VALUES(?,?,?,?)').run(email, text(body.name), hash(password), body.role);
